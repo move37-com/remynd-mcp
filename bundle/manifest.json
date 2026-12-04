@@ -1,0 +1,161 @@
+{
+  "manifest_version": "0.3",
+  "name": "remynd",
+  "display_name": "ReMynd",
+  "version": "1.5.0",
+  "description": "Give Claude a memory of your screen and calls. Runs locally inside the ReMynd app. No API key.",
+  "long_description": "ReMynd records your screen and your calls on your Mac or Windows PC. This extension connects Claude to that history, so it can search what you saw, rebuild a day, pull a call transcript, or show the actual frames from a moment.\n\nIt runs locally through the MCP helper that ships inside the ReMynd desktop app. No API key, no network port. History access is read-only. The searchable index stays on your computer.\n\nRequires the ReMynd app (free) from https://remyndai.com, with screen recording on and some history recorded.",
+  "author": {
+    "name": "M37 Inc.",
+    "email": "founders@remyndai.com",
+    "url": "https://remyndai.com"
+  },
+  "homepage": "https://remyndai.com",
+  "documentation": "https://remyndai.com/cli/",
+  "support": "https://github.com/move37-com/remynd-mcp/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/move37-com/remynd-mcp"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "REMYND_PROFILE": "${user_config.profile}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "search_screen_history",
+      "description": "Full-text search of everything you've seen on screen."
+    },
+    {
+      "name": "reconstruct_day",
+      "description": "What you worked on during one day, ranked by time spent."
+    },
+    {
+      "name": "recent_activity",
+      "description": "What you're doing now and did in the last couple of hours."
+    },
+    {
+      "name": "current_activity",
+      "description": "The app and window in front of you right now."
+    },
+    {
+      "name": "screen_text_in_range",
+      "description": "The exact text on your screen between two times."
+    },
+    {
+      "name": "moment_text",
+      "description": "One moment in context: the window in focus and the text around it."
+    },
+    {
+      "name": "snippet_moments",
+      "description": "The distinct pieces of text that appeared on screen in a time range."
+    },
+    {
+      "name": "show_moment",
+      "description": "The real frames from a moment, returned as images."
+    },
+    {
+      "name": "time_by_activity",
+      "description": "How much time went to each app over the last N days."
+    },
+    {
+      "name": "list_calls",
+      "description": "Calls and meetings ReMynd recorded and transcribed."
+    },
+    {
+      "name": "call_transcript",
+      "description": "What was said on a call, with speakers and timestamps."
+    },
+    {
+      "name": "search_calls",
+      "description": "Full-text search across every call transcript."
+    },
+    {
+      "name": "create_snippet",
+      "description": "Open a time range in ReMynd as a shareable snippet. Publishes only after you press Share."
+    },
+    {
+      "name": "list_clips",
+      "description": "Recent agent answers that used ReMynd and whether each was clipped."
+    },
+    {
+      "name": "share_clip",
+      "description": "Publish a clip as a share link, only when you ask."
+    },
+    {
+      "name": "list_profiles",
+      "description": "The ReMynd profiles with recorded history on this computer."
+    },
+    {
+      "name": "sync_status",
+      "description": "What ReMynd has recorded and how fresh it is."
+    },
+    {
+      "name": "custom_apps",
+      "description": "List your ReMynd custom apps and their authoring guide."
+    },
+    {
+      "name": "create_custom_app",
+      "description": "Create a small local web app that runs inside ReMynd."
+    },
+    {
+      "name": "custom_app_files",
+      "description": "List the source files of a custom app."
+    },
+    {
+      "name": "read_custom_app_file",
+      "description": "Read one source file of a custom app."
+    },
+    {
+      "name": "write_custom_app_file",
+      "description": "Write one source file of a custom app."
+    },
+    {
+      "name": "remove_custom_app_file",
+      "description": "Delete one source file from a custom app."
+    }
+  ],
+  "user_config": {
+    "profile": {
+      "type": "string",
+      "title": "ReMynd profile (optional)",
+      "description": "Leave empty to use the active profile. Otherwise a profile name or path from list_profiles.",
+      "required": false,
+      "default": ""
+    }
+  },
+  "keywords": [
+    "screen history",
+    "screen recorder",
+    "memory",
+    "OCR",
+    "meeting transcripts",
+    "calls",
+    "productivity",
+    "rewind alternative",
+    "local-first"
+  ],
+  "license": "MIT",
+  "privacy_policies": [
+    "https://remyndai.com/privacy-policy/"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

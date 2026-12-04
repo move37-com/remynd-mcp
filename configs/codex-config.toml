@@ -1,0 +1,11 @@
+# Example of the block ReMynd writes to ~/.codex/config.toml when the
+# Codex & ChatGPT switch is on. Let ReMynd manage it; edits inside the
+# markers are replaced. Shown here for reference.
+# >>> ReMynd: managed in ReMynd Settings → Integrations; edits here are replaced >>>
+[mcp_servers.remynd]
+command = "/Applications/ReMynd.app/Contents/Helpers/remynd-mcp"
+args = ["--profile", "/path/to/your/ReMynd/profile"]
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+default_tools_approval_mode = "approve"
+# <<< ReMynd <<<

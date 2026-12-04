@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.move37-com/remynd",
+  "title": "ReMynd",
+  "description": "Give your agent a memory of your screen and calls. Runs locally inside the ReMynd app.",
+  "websiteUrl": "https://remyndai.com/cli/",
+  "repository": {
+    "url": "https://github.com/move37-com/remynd-mcp",
+    "source": "github"
+  },
+  "version": "1.5.0",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/move37-com/remynd-mcp/main/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/move37-com/remynd-mcp/releases/download/v1.5.0/remynd.mcpb",
+      "fileSha256": "03fba35a5cb26e76cd259c10797025d6939f63f3e740e6e4a65e418945a8e977",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

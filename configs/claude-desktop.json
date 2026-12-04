@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "remynd": {
+      "command": "/Applications/ReMynd.app/Contents/Helpers/remynd-mcp",
+      "args": ["--profile", "/path/to/your/ReMynd/profile"]
+    }
+  }
+}
