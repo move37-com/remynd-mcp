@@ -110,6 +110,12 @@ With no arguments the server reads your active ReMynd profile. If you have more 
 
 ReMynd is listed on [Glama](https://glama.ai/mcp/servers/move37-com/remynd-mcp), where you can browse the server's tools and check its quality score.
 
+## mcpservers.org
+
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/move37-com/remynd-mcp)
+
+ReMynd is also listed on [mcpservers.org](https://mcpservers.org/servers/move37-com/remynd-mcp).
+
 ## More
 
 - Docs: [remyndai.com/cli](https://remyndai.com/cli/) · Agent prompt: [remyndai.com/cli/llms.txt](https://remyndai.com/cli/llms.txt)
