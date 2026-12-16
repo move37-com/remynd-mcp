@@ -6,9 +6,9 @@ Give Claude, Codex and any MCP client a memory of your screen and your calls.
 
 So when you say "fix the error I had this morning" or "what did Sam say about pricing on Tuesday's call", your agent looks it up instead of asking you.
 
-- Runs locally. The server ships inside the ReMynd desktop app and speaks MCP over stdio. No network port, no API key.
+- The server ships inside the ReMynd desktop app and speaks MCP over stdio. No network port, no API key.
 - History access is read-only. No tool deletes or changes what ReMynd recorded.
-- The searchable index stays on your computer. Cloud sync is optional and off until you turn it on.
+- Your history is stored on your computer by default. ReMynd is local first, not local only.
 
 ## Requirements
 
@@ -103,6 +103,18 @@ With no arguments the server reads your active ReMynd profile. If you have more 
 - "Rebuild what I worked on yesterday."
 - "What did we decide on my last call?"
 - "Find the pricing page I was looking at last week and show me the frame."
+
+## Glama
+
+[![move37-com/remynd-mcp MCP server](https://glama.ai/mcp/servers/move37-com/remynd-mcp/badges/card.svg)](https://glama.ai/mcp/servers/move37-com/remynd-mcp)
+
+ReMynd is listed on [Glama](https://glama.ai/mcp/servers/move37-com/remynd-mcp), where you can browse the server's tools and check its quality score.
+
+## mcpservers.org
+
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/move37-com/remynd-mcp)
+
+ReMynd is also listed on [mcpservers.org](https://mcpservers.org/servers/move37-com/remynd-mcp).
 
 ## More
 
