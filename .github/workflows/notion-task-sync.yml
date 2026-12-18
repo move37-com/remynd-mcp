@@ -1,0 +1,50 @@
+name: Notion task sync
+
+# Keeps the Notion "ReMynd Tasks" board in step with pull requests:
+# creates or updates a card, sets Status / Week / Done on, and fills Story Points.
+# Does nothing (and stays green) until a NOTION_TOKEN secret is configured.
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, ready_for_review, converted_to_draft, reopened, closed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: notion-task-sync-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Fork PRs cannot read repository secrets.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check for NOTION_TOKEN
+        id: token
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ]; then
+            echo "NOTION_TOKEN is not configured for this repository yet; skipping Notion task sync (this is not an error)."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v5
+        if: steps.token.outputs.configured == 'true'
+
+      - name: Check the sync script
+        if: steps.token.outputs.configured == 'true'
+        run: node --test .github/scripts/notion-task-sync.test.mjs
+
+      - name: Sync pull request to Notion ReMynd Tasks
+        if: steps.token.outputs.configured == 'true'
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/scripts/notion-task-sync.mjs
