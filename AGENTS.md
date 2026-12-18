@@ -19,4 +19,5 @@ Every piece of work is tracked on the Notion **ReMynd Tasks** board: https://app
 - **In every pull request description**, fill in these two lines so the GitHub → Notion sync updates the right card instead of creating a duplicate:
   - `Notion:` the URL of the existing ReMynd Tasks card, or `new` if there isn't one
   - `Story Points:` one of 1, 2, 3, 5 or 8
+- **Draft PR on first push:** as soon as you make your first push on a feature or fix branch, open a **Draft PR** right away (with `Story Points:` and `Notion:` filled in if a card already exists) so the task immediately appears as `In progress` in ReMynd Tasks; mark it ready for review when done. Skip Draft PRs for throwaway experiments.
 - The sync workflow (`.github/workflows/notion-task-sync.yml`) matches a card by the `Notion:` link first, then by a card whose `Link` is the PR URL, and otherwise creates one. It never overwrites Story Points already set on a card unless the PR description gives `Story Points:`.
